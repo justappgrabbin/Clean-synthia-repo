@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>SYNTIA Morph Admin</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div id="shell">
+<header id="hdr">
+  <div class="logo">SYNTI<span>A</span></div>
+  <div class="ver">STRUCTURAL MORPH ADMIN</div>
+  <div class="status-dot"></div>
+  <div id="hdr-stats">
+    <span class="hstat">NODES <b id="stat-nodes">0</b></span>
+    <span class="hstat">TENSION <b id="stat-tension">0.00</b></span>
+    <span class="hstat">MORPHS <b id="stat-morphs">0</b></span>
+    <span class="hstat">GEOMETRY <b id="stat-geo">LINEAR</b></span>
+  </div>
+  <div id="addr-pill">D1·G1·L1·C1·T1·B1</div>
+</header>
+
+<div id="main">
+  <div class="pane">
+    <div class="pane-hdr" style="color:var(--c1)"><span class="dot"></span>64-CODON RING</div>
+    <div style="padding:8px;flex-shrink:0;">
+      <div id="ring-wrap"><canvas id="ring-canvas"></canvas></div>
+    </div>
+    <div class="tabs" id="left-tabs">
+      <button class="tab on" data-pane="lp-codon">CODON</button>
+      <button class="tab" data-pane="lp-lineage">LINEAGE</button>
+      <button class="tab" data-pane="lp-layers">5-LAYER</button>
+    </div>
+    <div class="tab-body">
+      <div class="tab-panel on" id="lp-codon">
+        <div id="codon-detail">
+          <div style="display:flex;align-items:baseline;gap:10px;">
+            <div class="cd-gate" id="cd-gate">20</div>
+            <div><div class="cd-name" id="cd-name">The Now</div><div class="cd-center" id="cd-center">THROAT</div></div>
+          </div>
+          <div class="cd-grid">
+            <div class="cd-cell"><div class="cd-key">CENTER</div><div class="cd-val" id="cd-ctr">Throat</div></div>
+            <div class="cd-cell"><div class="cd-key">COLOR</div><div class="cd-val" id="cd-color">1 — Caves</div></div>
+            <div class="cd-cell"><div class="cd-key">TONE</div><div class="cd-val" id="cd-tone">1 — Active</div></div>
+            <div class="cd-cell"><div class="cd-key">BASE / GNN</div><div class="cd-val" id="cd-base">1 / spatial</div></div>
+            <div class="cd-cell"><div class="cd-key">MOTIVATION</div><div class="cd-val" id="cd-motivation">Need</div></div>
+            <div class="cd-cell"><div class="cd-key">BINARY</div><div class="cd-val" id="cd-binary">010011</div></div>
+          </div>
+          <div><div class="lines-grid" id="lines-grid"></div></div>
+          <div class="btn-row">
+            <button class="btn teal sm" id="spawn-btn">SPAWN NODE</button>
+            <button class="btn pink sm" id="rewire-btn">REWIRE</button>
+            <button class="btn gold sm" id="mint-btn">MINT ADDR</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="lp-lineage">
+        <div class="card"><div class="card-title v">LINEAGE TREE</div><div id="lineage-list"></div></div>
+      </div>
+
+      <div class="tab-panel" id="lp-layers">
+        <div class="card"><div class="card-title">FIVE LAYER MATRIX</div><div id="layer-rows"></div></div>
+        <div class="card">
+          <div class="card-title g">CELESTIAL ADDRESS</div>
+          <div id="addr-inspector">
+            <div class="ai-row"><span class="ai-k">DIMENSION</span><span class="ai-v" id="ai-dim">—</span></div>
+            <div class="ai-row"><span class="ai-k">GATE</span><span class="ai-v" id="ai-gate">—</span></div>
+            <div class="ai-row"><span class="ai-k">LINE</span><span class="ai-v" id="ai-line">—</span></div>
+            <div class="ai-row"><span class="ai-k">COLOR</span><span class="ai-v" id="ai-color">—</span></div>
+            <div class="ai-row"><span class="ai-k">TONE</span><span class="ai-v" id="ai-tone">—</span></div>
+            <div class="ai-row"><span class="ai-k">BASE</span><span class="ai-v" id="ai-base">—</span></div>
+            <div class="ai-row"><span class="ai-k">PLANET</span><span class="ai-v" id="ai-planet">—</span></div>
+            <div class="ai-row"><span class="ai-k">CIRCUIT</span><span class="ai-v" id="ai-circuit">—</span></div>
+            <div class="ai-row"><span class="ai-k">PRESSURE</span><span class="ai-v" id="ai-pressure">—</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane">
+    <div class="pane-hdr" style="color:var(--c3)"><span class="dot"></span>STRUCTURAL MORPH ENGINE <span style="margin-left:auto;font-size:9px;color:var(--dim)">TENSION</span><div id="tension-meter"><div id="tension-fill" class="tension-fill" style="width:0%"></div></div><span id="tension-val" style="font-size:9px;color:var(--c3);margin-left:4px;">0.00</span></div>
+    <div class="tabs">
+      <button class="tab on" data-pane="cp-graph">TOPOLOGY</button>
+      <button class="tab" data-pane="cp-nodes">NODES</button>
+      <button class="tab" data-pane="cp-morphs">MORPHS</button>
+      <button class="tab" data-pane="cp-upload">UPLOAD</button>
+      <button class="tab" data-pane="cp-intent">INTENT</button>
+    </div>
+    <div class="tab-body">
+      <div class="tab-panel on" id="cp-graph">
+        <div class="card"><div class="card-title">GEOMETRY</div><div class="geo-row">
+          <button class="geo-btn on" data-geo="linear">LINEAR</button>
+          <button class="geo-btn" data-geo="radial">RADIAL</button>
+          <button class="geo-btn" data-geo="mesh">MESH</button>
+          <button class="geo-btn" data-geo="tree">TREE</button>
+          <button class="geo-btn" data-geo="lattice">LATTICE</button>
+          <button class="geo-btn" data-geo="spiral">SPIRAL</button>
+        </div></div>
+        <div class="card" style="flex:1;min-height:260px;"><div class="card-title b">GRAPH CANVAS</div><canvas id="graph-canvas"></canvas></div>
+        <div class="card"><div class="card-title p">STRUCTURAL EVENTS</div><div id="struct-log" class="log-box"></div></div>
+      </div>
+
+      <div class="tab-panel" id="cp-nodes">
+        <div class="card"><div class="card-title">CONTROLS</div><div class="btn-row">
+          <button class="btn teal" id="spawn-random-btn">+ SPAWN</button>
+          <button class="btn pink" id="evaluate-btn">EVALUATE ALL</button>
+          <button class="btn sm" id="clear-nodes-btn">CLEAR</button>
+        </div></div>
+        <div id="node-list"></div>
+      </div>
+
+      <div class="tab-panel" id="cp-morphs">
+        <div class="card"><div class="card-title p">MORPH HISTORY</div></div>
+        <div id="morph-list"></div>
+      </div>
+
+      <div class="tab-panel" id="cp-upload">
+        <div id="drop-zone">
+          <div class="dz-icon">⬡</div>
+          <h3>DROP FILE TO INGEST</h3>
+          <p>Any file type → semantic address → graph node</p>
+          <input type="file" id="file-input" multiple>
+        </div>
+        <div id="file-list"></div>
+      </div>
+
+      <div class="tab-panel" id="cp-intent">
+        <div class="card">
+          <div class="card-title">INTENT → GATE MORPH</div>
+          <textarea id="intent-box" rows="3" placeholder="Describe what you want to build, feel, or create..."></textarea>
+          <div class="btn-row">
+            <button class="btn pri" id="intent-run">MORPH FROM INTENT</button>
+          </div>
+          <div><div id="intent-traits"></div></div>
+        </div>
+        <div class="card"><div class="card-title v">ADDRESS PREVIEW</div><div id="intent-addr">type above to see address...</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane">
+    <div class="pane-hdr" style="color:var(--c2)"><span class="dot"></span>CYNTHIA</div>
+    <div id="chat-msgs"></div>
+    <div id="chat-input-wrap">
+      <textarea id="chat-input" placeholder="Talk to Cynthia..." rows="1"></textarea>
+      <button class="chat-send" id="chat-send">↑</button>
+    </div>
+  </div>
+</div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
